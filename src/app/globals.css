@@ -1,0 +1,225 @@
+/* Warm Ink Blog — Global styles mapped to Claude DESIGN.md tokens */
+/* The cream canvas + coral primary + dark navy surface trinity */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base layer: DESIGN.md canvas foundation ── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas text-ink-body font-body;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  /* Headline hierarchy — Copernicus serif with negative tracking */
+  h1 { @apply font-display text-display-xl text-ink; }
+  h2 { @apply font-display text-display-lg text-ink; }
+  h3 { @apply font-display text-display-md text-ink; }
+  h4 { @apply font-display text-display-sm text-ink; }
+
+  /* Body links — coral inline */
+  a {
+    @apply text-primary transition-colors duration-200;
+  }
+
+  a:hover {
+    @apply text-primary-active;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary/20 text-ink;
+  }
+
+  /* Focus ring */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* ── Components: DESIGN.md component tokens ── */
+@layer components {
+  /* Primary button — coral CTA */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-primary text-on-primary font-medium
+           rounded-md h-10 px-5
+           text-sm leading-none
+           transition-colors duration-200
+           hover:bg-primary-active
+           active:bg-primary-active
+           disabled:bg-primary-disabled disabled:text-muted disabled:cursor-not-allowed;
+  }
+
+  /* Secondary button — canvas with hairline */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-canvas text-ink font-medium
+           rounded-md h-10 px-5
+           text-sm leading-none
+           border border-hairline
+           transition-colors duration-200
+           hover:bg-canvas-soft
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary on dark */
+  .btn-secondary-dark {
+    @apply inline-flex items-center justify-center gap-2
+           bg-surface-dark-elevated text-on-dark font-medium
+           rounded-md h-10 px-5
+           text-sm leading-none
+           transition-colors duration-200
+           hover:bg-surface-dark-soft;
+  }
+
+  /* Text link button */
+  .btn-text {
+    @apply inline-flex items-center gap-1
+           text-ink font-medium text-sm
+           hover:text-primary transition-colors duration-200;
+  }
+
+  /* Feature card — cream surface */
+  .card-feature {
+    @apply bg-canvas-card rounded-lg p-xl;
+  }
+
+  /* Dark surface card */
+  .card-dark {
+    @apply bg-surface-dark rounded-lg p-lg text-on-dark;
+  }
+
+  /* Code window card */
+  .card-code {
+    @apply bg-surface-dark rounded-lg p-lg font-mono text-sm text-on-dark;
+  }
+
+  /* Coral callout card */
+  .card-coral {
+    @apply bg-primary text-on-primary rounded-lg p-xxl;
+  }
+
+  /* Text input */
+  .input-text {
+    @apply w-full bg-canvas text-ink rounded-md
+           border border-hairline
+           px-[14px] py-[10px] h-10
+           text-body-md
+           placeholder:text-muted-soft
+           focus:border-primary focus:ring-2 focus:ring-primary/15
+           transition-colors duration-200
+           outline-none;
+  }
+
+  /* Badge pill */
+  .badge {
+    @apply inline-flex items-center
+           bg-canvas-card text-ink
+           rounded-pill px-3 py-1
+           text-caption;
+  }
+
+  .badge-coral {
+    @apply inline-flex items-center
+           bg-primary text-on-primary
+           rounded-pill px-3 py-1
+           text-caption-uppercase tracking-wider;
+  }
+
+  /* Category tab */
+  .tab-category {
+    @apply px-[14px] py-2 rounded-md
+           text-muted text-sm font-medium
+           transition-colors duration-200
+           hover:text-ink hover:bg-canvas-card;
+  }
+
+  .tab-category-active {
+    @apply bg-canvas-card text-ink;
+  }
+}
+
+/* ── Utilities ── */
+@layer utilities {
+  /* Section rhythm — 96px padding between bands */
+  .section-py {
+    @apply py-section;
+  }
+
+  /* Alternating surface bands */
+  .band-canvas { @apply bg-canvas; }
+  .band-soft { @apply bg-canvas-soft; }
+  .band-card { @apply bg-canvas-card; }
+  .band-dark { @apply bg-surface-dark; }
+  .band-coral { @apply bg-primary; }
+
+  /* Hairline dividers */
+  .divider {
+    @apply border-t border-hairline;
+  }
+  .divider-soft {
+    @apply border-t border-hairline-soft;
+  }
+
+  /* Content max-width */
+  .container-content {
+    @apply max-w-content mx-auto px-lg;
+  }
+
+  /* Prose styling for Markdown content */
+  .prose-warm {
+    @apply text-ink-body leading-relaxed;
+  }
+
+  .prose-warm h1 { @apply font-display text-display-lg text-ink mt-xxl mb-lg; }
+  .prose-warm h2 { @apply font-display text-display-md text-ink mt-xxl mb-md; }
+  .prose-warm h3 { @apply font-display text-display-sm text-ink mt-xl mb-md; }
+  .prose-warm h4 { @apply font-display text-title-lg text-ink mt-lg mb-sm; }
+  .prose-warm p { @apply mb-md text-body-md; }
+  .prose-warm a { @apply text-primary hover:text-primary-active underline underline-offset-2; }
+  .prose-warm ul, .prose-warm ol { @apply mb-md pl-lg; }
+  .prose-warm li { @apply mb-xs text-body-md; }
+  .prose-warm ul li { @apply list-disc; }
+  .prose-warm ol li { @apply list-decimal; }
+  .prose-warm blockquote {
+    @apply border-l-[3px] border-primary pl-lg my-lg italic text-muted;
+  }
+  .prose-warm code {
+    @apply font-mono text-sm bg-canvas-card rounded px-1.5 py-0.5;
+  }
+  .prose-warm pre {
+    @apply bg-surface-dark text-on-dark rounded-lg p-lg my-lg overflow-x-auto;
+  }
+  .prose-warm pre code {
+    @apply bg-transparent p-0 text-on-dark;
+  }
+  .prose-warm img {
+    @apply rounded-lg max-w-full my-lg;
+  }
+  .prose-warm hr {
+    @apply divider my-xl;
+  }
+}
+
+/* ── Markdown editor overrides ── */
+.w-md-editor {
+  @apply font-body !bg-canvas !text-ink-body !border-hairline !rounded-md;
+}
+.w-md-editor-toolbar {
+  @apply !bg-canvas-soft !border-hairline;
+}
+.w-md-editor-toolbar li > button {
+  @apply !text-ink hover:!text-primary;
+}
+.wmde-markdown {
+  @apply font-body !bg-canvas !text-ink-body;
+}
